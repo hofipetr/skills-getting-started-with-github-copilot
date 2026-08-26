@@ -25,9 +25,26 @@ document.addEventListener("DOMContentLoaded", () => {
           <p>${details.description}</p>
           <p><strong>Schedule:</strong> ${details.schedule}</p>
           <p><strong>Availability:</strong> ${spotsLeft} spots left</p>
+          <div class="participants-section">
+            <button class="participants-toggle" type="button" aria-expanded="false">
+              <span>Participants <span class="participant-count">(${details.participants.length})</span></span>
+            </button>
+            <ul class="participants-list" hidden>
+              ${details.participants.map((participant) => `<li>${participant}</li>`).join("")}
+            </ul>
+          </div>
         `;
 
         activitiesList.appendChild(activityCard);
+
+        const participantsToggle = activityCard.querySelector(".participants-toggle");
+        const participantsList = activityCard.querySelector(".participants-list");
+
+        participantsToggle.addEventListener("click", () => {
+          const isExpanded = participantsToggle.getAttribute("aria-expanded") === "true";
+          participantsToggle.setAttribute("aria-expanded", String(!isExpanded));
+          participantsList.hidden = isExpanded;
+        });
 
         // Add option to select dropdown
         const option = document.createElement("option");
